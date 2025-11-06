@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEMSIO – Loading</title>
+
+  <!-- CSS Styling -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      width: 100%;
+      background: url('background.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgb(255, 244, 244);
+      z-index: 0;
+    }
+
+    .logo {
+      position: relative;
+      z-index: 1;
+      font-size: 4rem;
+      font-weight: 800;
+      color: #26d354;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      animation: fadeIn 2s ease-in-out, glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #c5dddd, 0 0 20px #0a0b0b; }
+      to { text-shadow: 0 0 30px #010101, 0 0 60px #030a08; }
+    }
+
+    .loading {
+      position: absolute;
+      bottom: 50px;
+      color: rgb(34, 232, 3);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      animation: blink 1.5s infinite;
+      z-index: 1;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    nav {
+      display: none; /* Hidden, since redirect happens automatically */
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">VEMSIO</div>
+  <nav>
+    <a href="login.html">Login</a>
+  </nav>
+
+  <link rel="icon" type="image/x-icon" href="C:\Users\dhars\OneDrive\Desktop\vemsio\favicon.ico">
+
+  <!-- Redirect Script -->
+  <script>
+    setTimeout(function() {
+      window.location.href = "login.html";
+    }, 3000); // 3 seconds
+  </script>
+</body>
+</html>

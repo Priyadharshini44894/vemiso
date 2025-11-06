@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEMSIO Project Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5fff5;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #006600;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #eaffea;
+    }
+
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #a6d8a8;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9fff9;
+    }
+
+    select, input {
+      width: 95%;
+      padding: 6px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      background-color: white;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      background-color: #00b300;
+    }
+
+    .submit-btn:hover {
+      background-color: #009900;
+    }
+
+    .draft-btn {
+      background-color: #0066cc;
+    }
+
+    .draft-btn:hover {
+      background-color: #004c99;
+    }
+  </style>
+</head>
+<body>
+  <h1>VEMSIO PROJECT DASHBOARD</h1>
+
+  <table id="projectTable">
+    <thead>
+      <tr>
+        <th>
+          Project Name<br>
+          <select id="projectSelect">
+            <option value="">Select Project</option>
+            <option>VMS_2025-101 (684849-Dunsink)</option>
+            <option>VMS_2025-102 (1212 - xdfadfaf)</option>
+            <option>VMS_2025-103 (68434 – lajfljasfl)</option>
+            <option>VMS_2025-104 (9494-afjsdlkjfa)</option>
+            <option>Office meeting</option>
+            <option>Celebration</option>
+            <option>Mouse Problem</option>
+            <option>System problem</option>
+            <option>Training</option>
+            <option>Power cut</option>
+            <option>Late</option>
+            <option>Permission</option>
+            <option>Project discussion</option>
+            <option>Half day</option>
+            <option>Leave</option>
+          </select>
+        </th>
+
+        <th>
+          Model Number<br>
+          <select id="modelSelect">
+            <option value="">Select Model</option>
+            <option>VMS_2025-101_Block1</option>
+            <option>VMS_2025-101_Block2</option>
+            <option>VMS_2025-101_Block3</option>
+            <option>VMS_2025-101_Block4</option>
+          </select>
+        </th>
+
+        <th>
+          Estimated Time<br>
+          <select id="timeSelect">
+            <option value="">Select Time</option>
+            <option>2</option>
+            <option>3</option>
+            <option>45</option>
+          </select>
+          
+        </th>
+
+        <th>
+          Time Taken (hrs)<br>
+          <input type="number" id="hoursInput" placeholder="Hours">
+        </th>
+
+        <th>
+          Time Taken (mins)<br>
+          <input type="number" id="minsInput" placeholder="Minutes">
+        </th>
+
+        <th>
+          Status<br>
+          <select id="statusSelect">
+            <option value="">Select Status</option>
+            <option>In hand</option>
+            <option>Comp</option>
+            <option>QC</option>
+            <option>Corrections</option>
+            <option>QA</option>
+          </select>
+        </th>
+
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Empty rows -->
+      <script>
+        for (let i = 0; i < 13; i++) {
+          document.write(`
+            <tr>
+              <td><input type="text" placeholder="Enter Project Name"></td>
+              <td><input type="text" placeholder="Enter Model"></td>
+              <td><input type="number" placeholder="Estimated Time"></td>
+              <td><input type="number" placeholder="Hours"></td>
+              <td><input type="number" placeholder="Minutes"></td>
+              <td><input type="text" placeholder="Enter Status"></td>
+              <td>
+                <button class="btn submit-btn" onclick="submitRow(this)">Submit</button>
+              </td>
+            </tr>
+          `);
+        }
+      </script>
+    </tbody>
+  </table>
+
+  <script>
+    const projectSelect = document.getElementById("projectSelect");
+    const modelSelect = document.getElementById("modelSelect");
+    const timeSelect = document.getElementById("timeSelect");
+    const hoursInput = document.getElementById("hoursInput");
+    const minsInput = document.getElementById("minsInput");
+    const statusSelect = document.getElementById("statusSelect");
+    const table = document.getElementById("projectTable");
+
+    let currentRowIndex = 0;
+
+    function fillNextRow() {
+      const rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+      if (currentRowIndex >= rows.length) return;
+
+      const row = rows[currentRowIndex];
+
+      // Fill current row
+      row.cells[0].querySelector("input").value = projectSelect.value || "";
+      row.cells[1].querySelector("input").value = modelSelect.value || "";
+      row.cells[2].querySelector("input").value = timeSelect.value || "";
+      row.cells[3].querySelector("input").value = hoursInput.value || "";
+      row.cells[4].querySelector("input").value = minsInput.value || "";
+      row.cells[5].querySelector("input").value = statusSelect.value || "";
+
+      // Only move to next row if all values filled
+      if (
+        projectSelect.value &&
+        modelSelect.value &&
+        timeSelect.value &&
+        hoursInput.value &&
+        minsInput.value &&
+        statusSelect.value
+      ) {
+        currentRowIndex++;
+      }
+    }
+
+    [projectSelect, modelSelect, timeSelect, hoursInput, minsInput, statusSelect].forEach(element => {
+      element.addEventListener("change", fillNextRow);
+      element.addEventListener("input", fillNextRow);
+    });
+
+    function submitRow(button) {
+      const row = button.closest("tr");
+      const inputs = row.querySelectorAll("input");
+      let filled = Array.from(inputs).every(input => input.value !== "");
+
+      if (filled) {
+        alert("Row submitted successfully!");
+        row.style.backgroundColor = "#d0ffd0";
+      } else {
+        alert(" Please fill all fields before submitting this row!");
+      }
+    }
+  </script>
+</body>
+</html>
